@@ -71,12 +71,14 @@ def _can_be_deconstructed(obj) -> bool:
     (True, False)
     """
     inside = set()  # the ids of the containers that the current item is in
+    checked = set()
     todo = [(obj, False)]
     while todo:
         item, is_done = todo.pop()
         if is_done:
             inside.remove(id(item))
-        elif isinstance(item, _CONTAINERS):
+            checked.add(id(item))
+        elif isinstance(item, _CONTAINERS) and id(item) not in checked:
             if type(item) not in _CONTAINERS or id(item) in inside:
                 return False
             values = item

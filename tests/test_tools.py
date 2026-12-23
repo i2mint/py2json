@@ -6,7 +6,7 @@ from datetime import date
 import pytest
 
 from py2json import Ctor
-from py2json.tools import make_json_codec
+from py2json.tools import _can_be_deconstructed, make_json_codec
 
 
 def test_colon_path_parser_and_codec():
@@ -96,3 +96,10 @@ def test_codec_takes_deep_nesting(value):
     for _ in range(700):
         (encoded,) = encoded
     assert Ctor.construct(encoded) == value
+
+
+def test_codec_checks_a_shared_container_once():
+    obj = [date(2020, 1, 2)]
+    for _ in range(200):  # 2 ** 200 ways lead to the date
+        obj = [obj, obj]
+    assert _can_be_deconstructed(obj)
