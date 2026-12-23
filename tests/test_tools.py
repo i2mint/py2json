@@ -23,6 +23,9 @@ def test_codec_decode_fak():
     assert codec.decode(fak_expr) == 6
 
 
+_Point = namedtuple('_Point', 'x y')
+
+
 @pytest.mark.parametrize(
     'obj',
     [
@@ -30,6 +33,7 @@ def test_codec_decode_fak():
         {'when': date(2020, 1, 2), 'n': 1},
         {'a': [{'b': date(2020, 1, 2)}, 'text', None]},
         [{1, 2}],
+        [{_Point(1, 2)}],
         [b'bytes'],
     ],
 )
@@ -59,7 +63,6 @@ def test_objects_are_deconstructed_without_numpy(monkeypatch):
     assert Ctor.construct(json.loads(json.dumps(encoded))) == date(2020, 1, 2)
 
 
-_Point = namedtuple('_Point', 'x y')
 _HOLDS_ITSELF = [date(2020, 1, 2)]
 _HOLDS_ITSELF.append(_HOLDS_ITSELF)
 
@@ -82,3 +85,14 @@ def test_codec_leaves_fak_expressions():
     codec = make_json_codec()
     expression = {'$fak': ('builtins.str', [date(2020, 1, 2)])}
     assert codec.decode(codec.encode(expression)) == '2020-01-02'
+
+
+@pytest.mark.parametrize('value', [1, date(2020, 1, 2)])
+def test_codec_takes_deep_nesting(value):
+    obj = value
+    for _ in range(700):
+        obj = [obj]
+    encoded = make_json_codec().encode(obj)
+    for _ in range(700):
+        (encoded,) = encoded
+    assert Ctor.construct(encoded) == value

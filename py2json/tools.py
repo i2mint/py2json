@@ -49,10 +49,18 @@ def _mk_parser_from_sep(sep: str) -> Callable[[str], str]:
     return parser
 
 
-_PLAIN_CONTAINERS = (dict, list, tuple, set, frozenset)
+_CONTAINERS = (dict, list, tuple)
 
 
-def _can_be_deconstructed(obj, *, _inside=()) -> bool:
+def _is_json(obj) -> bool:
+    """Whether ``json`` can write ``obj`` as it is."""
+    try:
+        return Ctor.is_jdict(obj)
+    except (ValueError, RecursionError):  # it holds itself, or is too deep to tell
+        return False
+
+
+def _can_be_deconstructed(obj) -> bool:
     """Whether ``Ctor`` can take apart, and put together again, the containers in ``obj``.
 
     Not so for a subclass of a container (a namedtuple, a Counter), for a container that
@@ -62,16 +70,24 @@ def _can_be_deconstructed(obj, *, _inside=()) -> bool:
     >>> _can_be_deconstructed([{"a": (1, 2)}]), _can_be_deconstructed([Counter("a")])
     (True, False)
     """
-    if not isinstance(obj, _PLAIN_CONTAINERS):
-        return True
-    if type(obj) not in _PLAIN_CONTAINERS or any(obj is outer for outer in _inside):
-        return False
-    values = obj
-    if isinstance(obj, dict):
-        if Ctor.CONSTRUCTOR in obj and not callable(obj[Ctor.CONSTRUCTOR]):
-            return False
-        values = obj.values()
-    return all(_can_be_deconstructed(v, _inside=(*_inside, obj)) for v in values)
+    inside = set()  # the ids of the containers that the current item is in
+    todo = [(obj, False)]
+    while todo:
+        item, is_done = todo.pop()
+        if is_done:
+            inside.remove(id(item))
+        elif isinstance(item, _CONTAINERS):
+            if type(item) not in _CONTAINERS or id(item) in inside:
+                return False
+            values = item
+            if isinstance(item, dict):
+                if not callable(item.get(Ctor.CONSTRUCTOR, callable)):
+                    return False
+                values = item.values()
+            inside.add(id(item))
+            todo.append((item, True))
+            todo.extend((value, False) for value in values)
+    return True
 
 
 class JsonCodec:
@@ -111,7 +127,7 @@ class JsonCodec:
         """
         if Ctor.is_python_to_json_basic_type(obj):
             is_fak = isinstance(obj, dict) and FAK in obj
-            if is_fak or not _can_be_deconstructed(obj) or Ctor.is_jdict(obj):
+            if is_fak or _is_json(obj) or not _can_be_deconstructed(obj):
                 return obj
         # allow passing a path string that should be normalized by path_parser
         if isinstance(obj, str):
