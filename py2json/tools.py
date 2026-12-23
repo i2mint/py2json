@@ -80,9 +80,10 @@ class JsonCodec:
         """Encode a Python object into a JSON-friendly structure.
 
         For non-basic objects we delegate to `Ctor.deconstruct(..., output_type=Ctor.JSON_DICT)`.
-        Basic json types pass through unchanged.
+        So we do for a list, tuple or dict that holds some. What `json` can write as it
+        is passes through unchanged.
         """
-        if Ctor.is_python_to_json_basic_type(obj):
+        if Ctor.is_python_to_json_basic_type(obj) and Ctor.is_jdict(obj):
             return obj
         # allow passing a path string that should be normalized by path_parser
         if isinstance(obj, str):

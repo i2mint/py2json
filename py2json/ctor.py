@@ -438,7 +438,7 @@ class Ctor(CtorNames):
                     )
                 ),
             },
-            numpy_deconstruction_spec(),
+            numpy_deconstruction_spec,  # not called: skipped where numpy is missing
             {
                 "description": "for class methods or class constructors",
                 "check_type": lambda x: inspect.ismethod(x) or inspect.isclass(x),

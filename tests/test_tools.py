@@ -1,3 +1,10 @@
+import json
+import sys
+from datetime import date
+
+import pytest
+
+from py2json import Ctor
 from py2json.tools import make_json_codec
 
 
@@ -13,3 +20,39 @@ def test_codec_decode_fak():
     codec = make_json_codec()
     fak_expr = {'$fak': ('builtins.sum', ([1, 2, 3],))}
     assert codec.decode(fak_expr) == 6
+
+
+@pytest.mark.parametrize(
+    'obj',
+    [
+        [date(2020, 1, 2)],
+        {'when': date(2020, 1, 2), 'n': 1},
+        {'a': [{'b': date(2020, 1, 2)}, 'text', None]},
+        [{1, 2}],
+        [b'bytes'],
+    ],
+)
+def test_codec_encodes_what_containers_hold(obj):
+    codec = make_json_codec()
+    encoded = codec.encode(obj)
+    assert codec.decode(json.loads(json.dumps(encoded))) == obj
+
+
+def test_codec_encodes_arrays_in_containers():
+    np = pytest.importorskip('numpy')
+    codec = make_json_codec()
+    encoded = codec.encode({'x': np.array([1, 2]), 'y': [np.array([3.5])]})
+    decoded = codec.decode(json.loads(json.dumps(encoded)))
+    assert isinstance(decoded['x'], np.ndarray) and decoded['x'].tolist() == [1, 2]
+    assert isinstance(decoded['y'][0], np.ndarray) and decoded['y'][0].tolist() == [3.5]
+
+
+def test_codec_passes_json_through_unchanged():
+    obj = {'a': [1, 'x.y:z', None, True, {'b': 2.5}]}
+    assert make_json_codec(path_parser=':').encode(obj) is obj
+
+
+def test_objects_are_deconstructed_without_numpy(monkeypatch):
+    monkeypatch.setitem(sys.modules, 'numpy', None)  # importing it raises ImportError
+    encoded = Ctor.deconstruct(date(2020, 1, 2))
+    assert Ctor.construct(json.loads(json.dumps(encoded))) == date(2020, 1, 2)
