@@ -49,6 +49,31 @@ def _mk_parser_from_sep(sep: str) -> Callable[[str], str]:
     return parser
 
 
+_PLAIN_CONTAINERS = (dict, list, tuple, set, frozenset)
+
+
+def _can_be_deconstructed(obj, *, _inside=()) -> bool:
+    """Whether ``Ctor`` can take apart, and put together again, the containers in ``obj``.
+
+    Not so for a subclass of a container (a namedtuple, a Counter), for a container that
+    holds itself, and for a dict that uses the key ``Ctor`` keeps its constructors under.
+
+    >>> from collections import Counter
+    >>> _can_be_deconstructed([{"a": (1, 2)}]), _can_be_deconstructed([Counter("a")])
+    (True, False)
+    """
+    if not isinstance(obj, _PLAIN_CONTAINERS):
+        return True
+    if type(obj) not in _PLAIN_CONTAINERS or any(obj is outer for outer in _inside):
+        return False
+    values = obj
+    if isinstance(obj, dict):
+        if Ctor.CONSTRUCTOR in obj and not callable(obj[Ctor.CONSTRUCTOR]):
+            return False
+        values = obj.values()
+    return all(_can_be_deconstructed(v, _inside=(*_inside, obj)) for v in values)
+
+
 class JsonCodec:
     """A tiny codec that converts Python -> JSON-friendly dicts and back.
 
@@ -81,10 +106,13 @@ class JsonCodec:
 
         For non-basic objects we delegate to `Ctor.deconstruct(..., output_type=Ctor.JSON_DICT)`.
         So we do for a list, tuple or dict that holds some. What `json` can write as it
-        is passes through unchanged.
+        is passes through unchanged, and so do `$fak` expressions and containers that
+        `Ctor` could not put together again (namedtuples, for one).
         """
-        if Ctor.is_python_to_json_basic_type(obj) and Ctor.is_jdict(obj):
-            return obj
+        if Ctor.is_python_to_json_basic_type(obj):
+            is_fak = isinstance(obj, dict) and FAK in obj
+            if is_fak or not _can_be_deconstructed(obj) or Ctor.is_jdict(obj):
+                return obj
         # allow passing a path string that should be normalized by path_parser
         if isinstance(obj, str):
             return self.path_parser(obj)

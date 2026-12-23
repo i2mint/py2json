@@ -1,5 +1,6 @@
 import json
 import sys
+from collections import Counter, namedtuple
 from datetime import date
 
 import pytest
@@ -56,3 +57,28 @@ def test_objects_are_deconstructed_without_numpy(monkeypatch):
     monkeypatch.setitem(sys.modules, 'numpy', None)  # importing it raises ImportError
     encoded = Ctor.deconstruct(date(2020, 1, 2))
     assert Ctor.construct(json.loads(json.dumps(encoded))) == date(2020, 1, 2)
+
+
+_Point = namedtuple('_Point', 'x y')
+_HOLDS_ITSELF = [date(2020, 1, 2)]
+_HOLDS_ITSELF.append(_HOLDS_ITSELF)
+
+
+@pytest.mark.parametrize(
+    'obj',
+    [
+        [_Point(1, date(2020, 1, 2))],
+        {'count': Counter('aab'), 'when': date(2020, 1, 2)},
+        {'CONSTRUCTOR': 'abc', 'when': date(2020, 1, 2)},
+        _HOLDS_ITSELF,
+    ],
+    ids=['namedtuple', 'Counter', 'CONSTRUCTOR key', 'holds itself'],
+)
+def test_codec_leaves_what_it_could_not_put_together_again(obj):
+    assert make_json_codec().encode(obj) is obj
+
+
+def test_codec_leaves_fak_expressions():
+    codec = make_json_codec()
+    expression = {'$fak': ('builtins.str', [date(2020, 1, 2)])}
+    assert codec.decode(codec.encode(expression)) == '2020-01-02'
