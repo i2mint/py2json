@@ -119,8 +119,8 @@ In this example, the partial function deconstructs with ARGS that also contain a
 
 Function calls can also be serialized
 
->>> import os
->>> ctor_jdict = Ctor.to_ctor_dict(constructor=os.path.join, args=['I', 'am', 'a', 'filepath'])
+>>> import posixpath
+>>> ctor_jdict = Ctor.to_ctor_dict(constructor=posixpath.join, args=['I', 'am', 'a', 'filepath'])
 >>> pprint(ctor_jdict, sort_dicts=False)
 {'CONSTRUCTOR': {'module': 'posixpath', 'name': 'join', 'attr': None},
  'ARGS': ['I', 'am', 'a', 'filepath'],
@@ -438,7 +438,7 @@ class Ctor(CtorNames):
                     )
                 ),
             },
-            numpy_deconstruction_spec(),
+            numpy_deconstruction_spec,  # not called: skipped where numpy is missing
             {
                 "description": "for class methods or class constructors",
                 "check_type": lambda x: inspect.ismethod(x) or inspect.isclass(x),

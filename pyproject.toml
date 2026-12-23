@@ -97,6 +97,7 @@ addopts = [
 ]
 testpaths = [
     "py2json",
+    "tests",
 ]
 doctest_optionflags = [
     "NORMALIZE_WHITESPACE",

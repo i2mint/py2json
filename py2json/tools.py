@@ -49,6 +49,49 @@ def _mk_parser_from_sep(sep: str) -> Callable[[str], str]:
     return parser
 
 
+_CONTAINERS = (dict, list, tuple)
+
+
+def _is_json(obj) -> bool:
+    """Whether ``json`` can write ``obj`` as it is."""
+    try:
+        return Ctor.is_jdict(obj)
+    except (ValueError, RecursionError):  # it holds itself, or is too deep to tell
+        return False
+
+
+def _can_be_deconstructed(obj) -> bool:
+    """Whether ``Ctor`` can take apart, and put together again, the containers in ``obj``.
+
+    Not so for a subclass of a container (a namedtuple, a Counter), for a container that
+    holds itself, and for a dict that uses the key ``Ctor`` keeps its constructors under.
+
+    >>> from collections import Counter
+    >>> _can_be_deconstructed([{"a": (1, 2)}]), _can_be_deconstructed([Counter("a")])
+    (True, False)
+    """
+    inside = set()  # the ids of the containers that the current item is in
+    checked = set()
+    todo = [(obj, False)]
+    while todo:
+        item, is_done = todo.pop()
+        if is_done:
+            inside.remove(id(item))
+            checked.add(id(item))
+        elif isinstance(item, _CONTAINERS) and id(item) not in checked:
+            if type(item) not in _CONTAINERS or id(item) in inside:
+                return False
+            values = item
+            if isinstance(item, dict):
+                if not callable(item.get(Ctor.CONSTRUCTOR, callable)):
+                    return False
+                values = item.values()
+            inside.add(id(item))
+            todo.append((item, True))
+            todo.extend((value, False) for value in values)
+    return True
+
+
 class JsonCodec:
     """A tiny codec that converts Python -> JSON-friendly dicts and back.
 
@@ -80,10 +123,14 @@ class JsonCodec:
         """Encode a Python object into a JSON-friendly structure.
 
         For non-basic objects we delegate to `Ctor.deconstruct(..., output_type=Ctor.JSON_DICT)`.
-        Basic json types pass through unchanged.
+        So we do for a list, tuple or dict that holds some. What `json` can write as it
+        is passes through unchanged, and so do `$fak` expressions and containers that
+        `Ctor` could not put together again (namedtuples, for one).
         """
         if Ctor.is_python_to_json_basic_type(obj):
-            return obj
+            is_fak = isinstance(obj, dict) and FAK in obj
+            if is_fak or _is_json(obj) or not _can_be_deconstructed(obj):
+                return obj
         # allow passing a path string that should be normalized by path_parser
         if isinstance(obj, str):
             return self.path_parser(obj)

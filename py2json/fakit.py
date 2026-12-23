@@ -86,11 +86,11 @@ def dotpath_to_func(dotpath: str) -> callable:
     """Loads and returns the function referenced by f,
     which could be a callable or a DOTPATH_TO_MODULE.FUNC_NAME dotpath string to one.
 
-    >>> f = dotpath_to_func('os.path.join')
+    >>> f = dotpath_to_func('posixpath.join')
     >>> assert callable(f)  # I got a callable!
     >>> assert f.__name__ == 'join'  # and indeed, it's name is join
     >>> from inspect import signature
-    >>> signature(f)  # and it's signature is indeed that of os.path.join:
+    >>> signature(f)  # and it's signature is indeed that of posixpath.join:
     <Signature (a, *p)>
     >>>
     >>> # and just for fun...
@@ -246,7 +246,7 @@ def fakit(fak, func_loader=dflt_func_loader):
     Returns: A python object.
 
     >>> fak = {'f': 'os.path.join', 'a': ['I', 'am', 'a', 'filepath']}
-    >>> assert fakit(fak) =='I/am/a/filepath' or fakit(fak) == 'I\am\a\filepath'
+    >>> assert fakit(fak) == os.path.join('I', 'am', 'a', 'filepath')
 
     >>> A = fakit(['collections.namedtuple', ('A', 'x y z')])
     >>> A('no', 'defaults', 'here')
