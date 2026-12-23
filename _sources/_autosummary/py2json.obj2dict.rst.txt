@@ -1,0 +1,25 @@
+py2json.obj2dict
+================
+
+.. automodule:: py2json.obj2dict
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      func_info_dict
+      func_to_parameters_dict
+      items_with_transformed_keys
+      kind_of_obj
+      kind_of_type
+      no_dunder_filt
+      signature_to_dict
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ApplyDictOf
+      Obj2Dict
+   

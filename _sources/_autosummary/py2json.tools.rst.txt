@@ -1,0 +1,18 @@
+py2json.tools
+=============
+
+.. automodule:: py2json.tools
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      make_json_codec
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      JsonCodec
+   

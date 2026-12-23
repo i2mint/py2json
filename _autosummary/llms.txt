@@ -1,0 +1,19 @@
+# py2json
+
+> Tools for json serialization of python objects
+
+## Pages in this subsection
+
+- [py2json](py2json.html.md): | ctor | Tools for serialization and deserialization by Andie |
+- [py2json.ctor](py2json.ctor.html.md): Tools for serialization and deserialization by Andie
+- [py2json.fakit](py2json.fakit.html.md): A general language for json-serialization of a function call.
+- [py2json.inspire](py2json.inspire.html.md): Just some code to inspire the actual code you want to write
+- [py2json.inspire.func_serialization](py2json.inspire.func_serialization.html.md): | func_to_jdict(func) | |
+- [py2json.obj2dict](py2json.obj2dict.html.md): Utils to encode python object information as a dict
+- [py2json.tools](py2json.tools.html.md): Higher-level tools to create python&lt;-&gt;json codecs using py2json primitives.
+- [py2json.util](py2json.util.html.md): py2json utils functions and other helpers
+- [py2json.w_glom](py2json.w_glom.html.md): Navigation and serialization of objects using glom
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

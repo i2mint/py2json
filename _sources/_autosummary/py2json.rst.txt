@@ -1,0 +1,20 @@
+﻿py2json
+=======
+
+.. automodule:: py2json
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   ctor
+   encoders
+   fakit
+   inspire
+   obj2dict
+   tools
+   util
+   w_glom

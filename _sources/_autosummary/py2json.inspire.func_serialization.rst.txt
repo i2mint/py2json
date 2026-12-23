@@ -1,0 +1,14 @@
+py2json.inspire.func\_serialization
+===================================
+
+.. automodule:: py2json.inspire.func_serialization
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      func_to_jdict
+      jdict_to_func
+      test_this
+   

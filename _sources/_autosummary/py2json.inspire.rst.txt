@@ -1,0 +1,16 @@
+py2json.inspire
+===============
+
+.. automodule:: py2json.inspire
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   attribute_tree
+   example_fakit_use
+   func_serialization
+   serializing_sklearn_estimators

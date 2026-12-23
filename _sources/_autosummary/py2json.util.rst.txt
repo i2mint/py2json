@@ -1,0 +1,31 @@
+py2json.util
+============
+
+.. automodule:: py2json.util
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      catch_errors
+      compose
+      ignore_warnings
+      is_not_none
+      is_types_spec
+      is_valid_kwargs
+      missing_args_func
+      mk_func_to_kwargs_from_a_val_for_argname_map
+      mk_isinstance_cond
+      mk_scan_mapper
+      partial_positionals
+      types_map_to_scan_mapper
+      types_to_cond
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      LiteralVal
+      Nones
+   

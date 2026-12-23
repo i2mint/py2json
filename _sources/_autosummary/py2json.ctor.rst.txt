@@ -1,0 +1,33 @@
+py2json.ctor
+============
+
+.. automodule:: py2json.ctor
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      dill_dump_string
+      dill_load_string
+      if_condition_return_action
+      is_ctor_jdict
+      mk_serializer_and_deserializer
+      numpy_deconstruction_spec
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ConstructorJdict
+      Ctor
+      CtorDict
+      CtorNames
+      classproperty
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      CtorException
+   

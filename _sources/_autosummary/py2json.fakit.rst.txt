@@ -1,0 +1,25 @@
+py2json.fakit
+=============
+
+.. automodule:: py2json.fakit
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      assert_callable
+      dflt_func_loader
+      dotpath_to_func
+      dotpath_to_obj
+      extract_and_load
+      extract_fak
+      fakit
+      fakit_if_marked_for_it
+      func_to_dotpath
+      getenv
+      is_valid_fak
+      obj_to_dotpath
+      refakit
+      validate_fak
+   

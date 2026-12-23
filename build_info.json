@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "built_at": "2026-12-23T21:35:15Z",
+  "package": {
+    "name": "py2json",
+    "version": "0.1.29",
+    "display_name": "py2json",
+    "source": "pyproject.toml"
+  },
+  "git": {
+    "available": true,
+    "commit": "50aa3362fb484a205bfb3186c89b39a33ed45ac5",
+    "short_commit": "50aa336",
+    "branch": "master",
+    "tags": [],
+    "dirty": false,
+    "remote_url": "https://github.com/i2mint/py2json",
+    "commit_url": "https://github.com/i2mint/py2json/commit/50aa3362fb484a205bfb3186c89b39a33ed45ac5",
+    "error": null
+  },
+  "ci": {
+    "provider": "github",
+    "repository": "i2mint/py2json",
+    "sha": "50aa3362fb484a205bfb3186c89b39a33ed45ac5",
+    "sha_in_history": true,
+    "ref": "refs/heads/master",
+    "ref_name": "master",
+    "run_id": "51443262136",
+    "run_url": "https://github.com/i2mint/py2json/actions/runs/51443262136",
+    "server_url": "https://github.com"
+  },
+  "tools": {
+    "epythet": "0.2.32",
+    "sphinx": "9.1.1",
+    "docutils": "0.22.4",
+    "python": "3.12.16"
+  },
+  "config": {
+    "theme": "auto",
+    "html_theme": "furo",
+    "accent": "#006e51",
+    "mode": "auto",
+    "api_generator": "autosummary",
+    "ignore": [
+      "tests/",
+      "scrap/",
+      "examples/"
+    ],
+    "agent_outputs": true,
+    "aggregates": [
+      "md"
+    ],
+    "ai_artifacts": true,
+    "provenance": true,
+    "docs_dir": "docsrc"
+  },
+  "site": {
+    "modules_documented": 9,
+    "objects_documented": 46
+  },
+  "pypi": {
+    "checked": true,
+    "latest": "0.1.29",
+    "relation": "same",
+    "error": null
+  },
+  "reproduce": "git clone https://github.com/i2mint/py2json && cd py2json\ngit checkout 50aa3362fb484a205bfb3186c89b39a33ed45ac5\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "warnings": [],
+  "alignment": {
+    "aligned": true,
+    "notes": []
+  }
+}

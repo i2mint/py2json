@@ -1,0 +1,13 @@
+py2json.w\_glom
+===============
+
+.. automodule:: py2json.w_glom
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      mk_serializer_and_deserializer
+      mk_serializer_and_deserializer_for_kind
+   
