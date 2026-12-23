@@ -119,8 +119,8 @@ In this example, the partial function deconstructs with ARGS that also contain a
 
 Function calls can also be serialized
 
->>> import os
->>> ctor_jdict = Ctor.to_ctor_dict(constructor=os.path.join, args=['I', 'am', 'a', 'filepath'])
+>>> import posixpath
+>>> ctor_jdict = Ctor.to_ctor_dict(constructor=posixpath.join, args=['I', 'am', 'a', 'filepath'])
 >>> pprint(ctor_jdict, sort_dicts=False)
 {'CONSTRUCTOR': {'module': 'posixpath', 'name': 'join', 'attr': None},
  'ARGS': ['I', 'am', 'a', 'filepath'],
